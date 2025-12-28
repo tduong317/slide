@@ -58,9 +58,9 @@ public fun split<X, Y>(self: &mut Balance<LP<X, Y>>, amount: u64): Balance<LP<X,
 
 // ===== Test-only Functions =====
 #[test_only]
-use std::unit_test;
+use sui::test_utils;
 
 #[test_only]
 public fun destroy_supply_for_testing<X, Y>(supply: Supply<LP<X, Y>>) {
-    unit_test::destroy(supply);
+    test_utils::destroy(supply);
 }

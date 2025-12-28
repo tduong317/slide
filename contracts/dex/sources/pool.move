@@ -148,7 +148,7 @@ public fun set_fee<X, Y>(_admin_cap: &AdminCap, pool: &mut Pool<X, Y>, new_fee_b
 
 // ===== Test-only Functions =====
 #[test_only]
-use std::unit_test;
+use sui::test_utils;
 
 #[test_only]
 public fun destroy_pool_for_testing<X, Y>(pool: Pool<X, Y>) {
@@ -156,7 +156,7 @@ public fun destroy_pool_for_testing<X, Y>(pool: Pool<X, Y>) {
     object::delete(id);
     balance::destroy_for_testing(balance_x);
     balance::destroy_for_testing(balance_y);
-    unit_test::destroy(lp_supply);
+    test_utils::destroy(lp_supply);
 }
 
 #[test_only]

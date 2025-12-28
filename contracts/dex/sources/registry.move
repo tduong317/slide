@@ -107,8 +107,8 @@ public fun get_pool_count(registry: &Registry): u64 {
 /// Create a sorted pool key from type names
 /// Ensures X-Y and Y-X lookups return the same pool
 fun create_pool_key<X, Y>(): PoolKey {
-    let type_x = type_name::with_original_ids<X>();
-    let type_y = type_name::with_original_ids<Y>();
+    let type_x = type_name::get<X>();
+    let type_y = type_name::get<Y>();
 
     let str_x = type_name::into_string(type_x);
     let str_y = type_name::into_string(type_y);
